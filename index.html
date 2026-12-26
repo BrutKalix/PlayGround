@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8e9e5">
+  <title>NeuroCorp — Internal Systems</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" id="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">N</span><span>NEUROCORP <small>INTERNAL SYSTEMS</small></span></div>
+      <div class="shift-label"><span class="live-dot"></span><span id="headerStatus">EMPLOYEE ORIENTATION</span></div>
+      <button class="icon-button" id="soundToggle" aria-label="Toggle ambient sound" title="Toggle ambient sound">◖))</button>
+    </header>
+
+    <section class="intro-screen screen active" id="introScreen">
+      <div class="intro-scene">
+        <div class="intro-copy">
+          <div class="eyebrow">PERSONNEL FILE 08—14 / RESTRICTED</div>
+          <h1>Your work<br><em>is all you need.</em></h1>
+          <p>At NeuroCorp, your shift is simple: sort the signals, trust the process, and leave the rest of yourself at the door.</p>
+          <p class="intro-whisper">A note in your own handwriting says otherwise.</p>
+          <button class="primary-button" id="startButton">CLOCK IN <span>→</span></button>
+          <div class="tiny-note">A short psychological mystery · 3 shifts · no outside connection</div>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="window-grid"></div><div class="office-person"><i></i><b></b></div>
+          <div class="intro-terminal"><div class="terminal-light"></div><div class="terminal-screen">NEUROCORP<br>PLEASE REMAIN<br>PRODUCTIVE<span>_</span></div><div class="terminal-base"></div></div>
+          <div class="room-caption">QUIET WORKSPACE 04<br>LIGHTING: OPTIMAL</div>
+        </div>
+      </div>
+      <div class="intro-footer"><span>NEUROCORP / PERSONNEL DIVISION</span><span>“A CLEAR MIND IS A PRODUCTIVE MIND.”</span></div>
+    </section>
+
+    <section class="play-screen screen" id="playScreen">
+      <aside class="sidebar">
+        <div class="employee-card"><div class="avatar">08</div><div><span class="small-label">EMPLOYEE</span><strong>YOU / 08—14</strong></div><span class="clearance">L2</span></div>
+        <div class="meter-block"><div class="meter-heading"><span>COMPLIANCE</span><b id="complianceValue">72%</b></div><div class="meter-track"><i id="complianceBar" class="compliance-fill"></i></div><p>Remain within procedure.</p></div>
+        <div class="meter-block awakening-meter"><div class="meter-heading"><span>AWAKENING</span><b id="awakeningValue">12%</b></div><div class="meter-track"><i id="awakeningBar" class="awakening-fill"></i></div><p>Remember what they removed.</p></div>
+        <div class="sidebar-rule"></div>
+        <div class="day-card"><span class="small-label">CURRENT ASSIGNMENT</span><strong id="dayLabel">SHIFT 01 / 03</strong><span id="taskProgress">PACKET 01 OF 06</span><div class="day-dots" id="dayDots"><i class="on"></i><i></i><i></i></div></div>
+        <div class="procedure"><span class="small-label">PROCEDURE 04.B</span><p>Route matching patterns to <b>ARCHIVE</b>. Isolate <b>CORRUPTED</b> signals.</p><span class="procedure-code">ERRORS WILL BE RECORDED</span></div>
+        <button class="quiet-button" id="helpButton">? &nbsp; TASK REFERENCE</button>
+      </aside>
+
+      <section class="work-area">
+        <div class="room-strip"><span><i class="strip-dot"></i> WORKSTATION 04</span><span id="clock">08:14 AM</span><span>CAM 02 <i class="cam-light"></i></span></div>
+        <div class="terminal-panel" id="terminalPanel">
+          <div class="terminal-top"><div><span class="small-label">INCOMING DATA / BATCH <b id="batchNumber">041-A</b></span><h2>Pattern recognition</h2></div><div class="signal-status"><i></i> SIGNAL STABLE</div></div>
+          <div class="crt-frame"><div class="crt-glass">
+            <div class="crt-head"><span>NEUROCORP // MEMORY ARCHIVE</span><span>LINK: SECURE</span></div>
+            <div class="target-line"><span>ARCHIVE SEQUENCE</span><strong id="targetSequence">△  ○  △  □</strong><span id="targetHint">MATCH EXACTLY</span></div>
+            <div class="packet-list" id="packetList" aria-live="polite"></div>
+            <div class="crt-foot"><span>SELECT A PACKET, THEN ROUTE IT</span><span id="terminalMessage">AWAITING INPUT_</span></div>
+          </div></div>
+          <div class="terminal-controls"><span class="keyboard-label">ROUTING CONTROLS</span><div class="route-buttons"><button class="route-button archive" id="archiveButton"><span>↗</span> SEND TO ARCHIVE</button><button class="route-button isolate" id="isolateButton"><span>⊘</span> ISOLATE CORRUPT</button></div><span class="key-hint">KEYS <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+        </div>
+        <div class="desk-bottom">
+          <div class="note-card" id="noteCard"><div class="note-pin"></div><span class="small-label" id="noteLabel">DESK INVENTORY // CLEARED</span><p id="noteText">No personal items are permitted at your workstation.</p><div class="note-signature">— YOU, APPARENTLY</div></div>
+          <div class="desk-prop"><div class="coffee-cup"><i></i></div><span>NO PERSONAL ITEMS<br>BEYOND THIS POINT</span></div>
+          <div class="wall-clock"><span>LOCAL TIME</span><strong id="deskClock">08:14</strong><i></i></div>
+        </div>
+      </section>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+
+    <section class="overlay-screen screen" id="dialogueScreen" aria-modal="true" role="dialog">
+      <div class="dialogue-card"><div class="dialogue-top"><span class="small-label">SUPERVISOR // MARA VENN</span><span class="recording"><i></i> RECORDING</span></div><div class="supervisor-row"><div class="supervisor-portrait"><span></span></div><div><h2 id="dialogueTitle">A moment, employee.</h2><p id="dialogueText"></p></div></div><div class="choices" id="choiceList"></div><div class="dialogue-foot">YOUR RESPONSE WILL BE ADDED TO YOUR PERSONNEL FILE</div></div>
+    </section>
+
+    <section class="overlay-screen screen" id="endingScreen" aria-modal="true" role="dialog">
+      <div class="ending-card"><div class="ending-emblem" id="endingEmblem">N</div><div class="eyebrow" id="endingEyebrow">PERSONNEL STATUS / RESET</div><h1 id="endingTitle">You are back at your desk.</h1><p id="endingText"></p><div class="ending-stats" id="endingStats"></div><button class="primary-button" id="restartButton">BEGIN AGAIN <span>→</span></button></div>
+    </section>
+
+    <footer class="bottom-bar"><span>NEUROCORP © 1987–PRESENT</span><span>YOUR WELLBEING IS OUR PRIORITY <i class="footer-dot"></i></span><span id="footerMessage">ALL SYSTEMS NOMINAL</span></footer>
+  </main>
+  <div class="scanlines" aria-hidden="true"></div>
+  <script src="game.js"></script>
+</body>
+</html>
