@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e8e9e5">
-  <title>NeuroCorp — Internal Systems</title>
+  <meta name="theme-color" content="#dfe3de">
+  <title>NeuroCorp — Restricted Workstation</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,11 +12,16 @@
     <header class="topbar">
       <div class="brand"><span class="brand-mark">N</span><span>NEUROCORP <small>INTERNAL SYSTEMS</small></span></div>
       <div class="shift-label"><span class="live-dot"></span><span id="headerStatus">EMPLOYEE ORIENTATION</span></div>
-      <button class="icon-button" id="soundToggle" aria-label="Toggle ambient sound" title="Toggle ambient sound">◖))</button>
+      <button class="icon-button" id="soundToggle" aria-label="Toggle ambient sound">◖))</button>
     </header>
 
     <section class="intro-screen screen active" id="introScreen">
-      <div class="intro-scene">
+      <div class="intro-room">
+        <div class="wall-grid"></div>
+        <div class="ceiling-lights"><i></i><i></i><i></i></div>
+        <div class="intro-door"><span>C-14</span><i></i></div>
+        <div class="intro-person"><div class="head"></div><div class="body"></div></div>
+        <div class="intro-desk"><div class="terminal-stand"></div><div class="crt"><span>NEUROCORP</span><b>PLEASE REMAIN<br>PRODUCTIVE<span>_</span></b></div></div>
         <div class="intro-copy">
           <div class="eyebrow">PERSONNEL FILE 08—14 / RESTRICTED</div>
           <h1>Your work<br><em>is all you need.</em></h1>
@@ -24,11 +29,6 @@
           <p class="intro-whisper">A note in your own handwriting says otherwise.</p>
           <button class="primary-button" id="startButton">CLOCK IN <span>→</span></button>
           <div class="tiny-note">A short psychological mystery · 3 shifts · no outside connection</div>
-        </div>
-        <div class="intro-art" aria-hidden="true">
-          <div class="window-grid"></div><div class="office-person"><i></i><b></b></div>
-          <div class="intro-terminal"><div class="terminal-light"></div><div class="terminal-screen">NEUROCORP<br>PLEASE REMAIN<br>PRODUCTIVE<span>_</span></div><div class="terminal-base"></div></div>
-          <div class="room-caption">QUIET WORKSPACE 04<br>LIGHTING: OPTIMAL</div>
         </div>
       </div>
       <div class="intro-footer"><span>NEUROCORP / PERSONNEL DIVISION</span><span>“A CLEAR MIND IS A PRODUCTIVE MIND.”</span></div>
@@ -46,22 +46,25 @@
       </aside>
 
       <section class="work-area">
-        <div class="room-strip"><span><i class="strip-dot"></i> WORKSTATION 04</span><span id="clock">08:14 AM</span><span>CAM 02 <i class="cam-light"></i></span></div>
-        <div class="terminal-panel" id="terminalPanel">
-          <div class="terminal-top"><div><span class="small-label">INCOMING DATA / BATCH <b id="batchNumber">041-A</b></span><h2>Pattern recognition</h2></div><div class="signal-status"><i></i> SIGNAL STABLE</div></div>
-          <div class="crt-frame"><div class="crt-glass">
-            <div class="crt-head"><span>NEUROCORP // MEMORY ARCHIVE</span><span>LINK: SECURE</span></div>
-            <div class="target-line"><span>ARCHIVE SEQUENCE</span><strong id="targetSequence">△  ○  △  □</strong><span id="targetHint">MATCH EXACTLY</span></div>
-            <div class="packet-list" id="packetList" aria-live="polite"></div>
-            <div class="crt-foot"><span>SELECT A PACKET, THEN ROUTE IT</span><span id="terminalMessage">AWAITING INPUT_</span></div>
-          </div></div>
-          <div class="terminal-controls"><span class="keyboard-label">ROUTING CONTROLS</span><div class="route-buttons"><button class="route-button archive" id="archiveButton"><span>↗</span> SEND TO ARCHIVE</button><button class="route-button isolate" id="isolateButton"><span>⊘</span> ISOLATE CORRUPT</button></div><span class="key-hint">KEYS <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+        <div class="office3d" id="office3d" aria-label="First-person NeuroCorp office">
+          <div class="office-ceiling"></div><div class="office-back"><i class="wall-speaker">◉</i><i class="wall-camera">●</i></div>
+          <div class="office-floor"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="office-light light-a"></div><div class="office-light light-b"></div>
+          <div class="room-door"><span>C-14</span><b></b></div>
+          <div class="mara-silhouette" id="maraSilhouette"><i></i><b></b><span></span></div>
+          <div class="desk-3d">
+            <div class="desk-top"></div><div class="desk-leg left"></div><div class="desk-leg right"></div>
+            <div class="desk-note waiting" id="noteCard"><span>DESK INVENTORY // CLEARED</span><p id="noteText">No personal items permitted.</p></div>
+            <div class="coffee-cup"><i></i></div>
+            <div class="crt-computer"><div class="crt-shell"><div class="crt-glass">
+              <div class="crt-head"><span>NC // MEMORY ARCHIVE</span><span>SECURE</span></div>
+              <div class="target-line"><span>ARCHIVE</span><strong id="targetSequence">△ ○ △ □</strong></div>
+              <div class="packet-list" id="packetList"></div>
+              <div class="crt-foot"><span id="terminalMessage">AWAITING INPUT_</span><span>BATCH <b id="batchNumber">041-A</b></span></div>
+            </div></div><div class="crt-neck"></div></div>
+          </div>
         </div>
-        <div class="desk-bottom">
-          <div class="note-card" id="noteCard"><div class="note-pin"></div><span class="small-label" id="noteLabel">DESK INVENTORY // CLEARED</span><p id="noteText">No personal items are permitted at your workstation.</p><div class="note-signature">— YOU, APPARENTLY</div></div>
-          <div class="desk-prop"><div class="coffee-cup"><i></i></div><span>NO PERSONAL ITEMS<br>BEYOND THIS POINT</span></div>
-          <div class="wall-clock"><span>LOCAL TIME</span><strong id="deskClock">08:14</strong><i></i></div>
-        </div>
+        <div class="terminal-controls"><span class="keyboard-label">ROUTING CONTROLS</span><div class="route-buttons"><button class="route-button archive" id="archiveButton"><span>↗</span> ARCHIVE</button><button class="route-button" id="ignoreButton"><span>—</span> LEAVE</button><button class="route-button isolate" id="isolateButton"><span>⊘</span> ISOLATE</button></div><span class="key-hint"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
       </section>
       <div class="toast" id="toast" role="status"></div>
     </section>

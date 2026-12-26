@@ -140,7 +140,8 @@
   function revealNote() {
     state.noteFound = true;
     state.awakening = clamp(state.awakening + 8);
-    $('noteLabel').textContent = 'FOUND ON YOUR DESK';
+    const noteLabel = $('noteCard').querySelector('span');
+    if (noteLabel) noteLabel.textContent = 'FOUND ON YOUR DESK';
     $('noteText').textContent = notes[state.day];
     $('noteCard').classList.remove('waiting');
     $('noteCard').classList.add('note-reveal');
@@ -185,8 +186,7 @@
     state.batch++;
     $('headerStatus').textContent = `SHIFT 0${state.day + 1} // DATA PROCESSING`;
     $('footerMessage').textContent = 'ALL SYSTEMS NOMINAL';
-    $('deskClock').textContent = state.day === 1 ? '09:02' : '10:16';
-    $('clock').textContent = state.day === 1 ? '09:02 AM' : '10:16 AM';
+    // Scene clocks are intentionally represented by the office environment.
     renderPackets();
     showScreen('playScreen');
   }
@@ -211,12 +211,11 @@
     state = freshState();
     $('headerStatus').textContent = 'SHIFT 01 // DATA PROCESSING';
     $('footerMessage').textContent = 'ALL SYSTEMS NOMINAL';
-    $('noteLabel').textContent = 'DESK INVENTORY // CLEARED';
+    const noteLabel = $('noteCard').querySelector('span');
+    if (noteLabel) noteLabel.textContent = 'DESK INVENTORY // CLEARED';
     $('noteText').textContent = 'No personal items are permitted at your workstation.';
     $('noteCard').classList.add('waiting');
     $('noteCard').classList.remove('note-reveal');
-    $('deskClock').textContent = '08:14';
-    $('clock').textContent = '08:14 AM';
     renderPackets();
     showScreen('playScreen');
   }
@@ -224,13 +223,7 @@
   $('restartButton').addEventListener('click', () => { showScreen('introScreen'); $('headerStatus').textContent = 'EMPLOYEE ORIENTATION'; });
   $('archiveButton').addEventListener('click', () => route('archive'));
   $('isolateButton').addEventListener('click', () => route('corrupt'));
-  const ignoreButton = document.createElement('button');
-  ignoreButton.type = 'button';
-  ignoreButton.className = 'route-button';
-  ignoreButton.id = 'ignoreButton';
-  ignoreButton.innerHTML = '<span>—</span> LEAVE UNTOUCHED';
-  ignoreButton.addEventListener('click', () => route('ignore'));
-  $('archiveButton').parentElement.insertBefore(ignoreButton, $('isolateButton'));
+  $('ignoreButton').addEventListener('click', () => route('ignore'));
   $('helpButton').addEventListener('click', () => toast('MATCH = ARCHIVE  /  CORRUPT = ISOLATE  /  OTHER = LEAVE'));
   document.addEventListener('keydown', (event) => {
     if (event.key === '1') route('archive');
